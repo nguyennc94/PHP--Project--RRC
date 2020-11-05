@@ -1,0 +1,140 @@
+label {
+    display: block;
+}
+
+input#team{
+    width: 40em;
+}
+
+input#match{
+    width: 40em;
+}
+
+input#date{
+    width: 40em;
+}
+
+input#position{
+    width: 40em;
+}
+
+textarea {
+    height: 10em;
+    width: 55em;
+}
+
+body {
+    text-align: center;
+    background: #b8389a;    
+}
+
+fieldset {
+    margin-top: 10px;
+}
+
+#wrapper {
+    width: 950px;
+    margin: 10px auto;
+    text-align: left;
+    border: 1px solid grey;
+    padding: 20px;
+    background: #ffffff;
+}
+
+div#header h1 a {
+    text-decoration: none;
+    color: black;
+}
+
+div#header h1 {
+    
+    margin-top: 0;
+    font-size: 2.5em;
+    background-image: url('img1.jpg');
+    height: 250px;
+    text-align: center;
+    
+}
+
+div#header h1 a {
+    color: white;
+}
+
+div.teams_list{
+    margin-top: -10px;
+}
+
+div.teams_list h2 {
+    margin-bottom: 0;
+    font-size: 30px;
+    color: rgb(20, 145, 150);
+}
+
+div.teams_list a {
+    text-decoration: none;
+    color: white;
+}
+div.teams_list p {
+    font-size: 14px;
+    color: white;
+}
+
+div.teams_list small {
+    font-size: 14px;
+    
+}
+
+div.teams_list div.blog_content p {
+    margin-top: 0.5em;
+}
+
+ul#menu li {
+    display: inline;
+}
+
+ul#menu li a {
+    border: 1px solid rgb(243, 68, 191);
+    padding: 5px 10px;
+    text-decoration: none;
+}
+
+ul#menu {
+    padding-left: 0;    
+    list-style: none;
+    margin-bottom: 4px;
+}
+
+ul#menu li a.active {
+    border: 2px solid  #999999;
+    background: #f82cbb;
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+ul#menu li a:hover {
+    background: #eb3794;
+    color: rgb(122, 39, 115);
+}
+
+div#all_teams {
+    border: 2px solid grey;
+    padding: 0 10px 10px 10px;
+    background-image: url("img3.png");
+    background-repeat: no-repeat;
+    background-position: bottom;
+    
+}
+
+
+
+h1, h2 {
+    font-family: Cambria, times, serif;
+    
+}
+
+div.blog_content{
+    font-family: Calibri, sans-serif;
+    word-break: break-all;
+    
+}

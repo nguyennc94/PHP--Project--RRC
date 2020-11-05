@@ -27,19 +27,19 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title><?php echo $league1['teams'] ?> </title>
+    <title>Our Teams</title>
     <link rel="stylesheet" type = "text/css" href = "style.css?1" />
 </head>
 <body>
 <?php foreach($league as $league1): ?>
     <div id="wrapper">
         <div id="header">
-            <h1><a href="homepage.php"><?php echo $post['title'] ?> </a></h1>
-        </div> <!-- END div id="header" -->
+            <h1><a href="homepage.php">English Premier League</a></h1>
+        </div>
 <ul id="menu">
     <li><a href="homepage.php" >Home</a></li>
-    <li><a href="newpost.php" >New Post</a></li>
-</ul> <!-- END div id="menu" -->
+    <li><a href="new.php" >Add a Team</a></li>
+</ul> 
     <div id="all_teams">
   
         <div class="teams_list">
@@ -47,12 +47,12 @@
                 <h2>We Are <?php echo $league1['teams'] ?></h2>
                 <p>
                 <small>
-                Current Position on table <?php  echo $league1['position'] ?>
-                Upcoming Match <?php echo $league1['matches'] ?>
+                Current Position on table: <?php  echo $league1['position'] ?> </br>
+                Upcoming Match: <?php echo $league1['matches'] ?> </br>
                 <?php $date = $league1['dateOfMatch'] ?>
-                <?php $time = date('F d, y, H:i a', strtotime($date)) ?>
-                ON...<?php echo $time ?> - <a href="edit.php?id=<?php echo $league1['id']?>">edit</a>
-                Understand More about the team
+                <?php $time = date('l F d, Y H:i a ', strtotime($date)) ?>
+                ON... <?php echo $time ?> - <a href="edit.php?id=<?php echo $league1['id']?>">edit</a> </br>
+                Understand More about the team: 
                 <?php echo $league1['description'] ?>
                 </small>
                 </p>
@@ -64,6 +64,6 @@
         <?php endforeach ?>
     </div>
 
-    </div> <!-- END div id="wrapper" -->
+    </div> 
 </body>
 </html>

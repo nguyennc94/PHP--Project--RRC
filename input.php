@@ -4,20 +4,28 @@
 
     if($_POST['command'] == 'Create'){
 
-      if((!empty($_POST['title'])) && (!empty($_POST['content']))){
+      if((!empty($_POST['team'])) && (!empty($_POST['match'])) && (!empty($_POST['date'])) && (!empty($_POST['position'])) && (!empty($_POST['description']))){
 
-    $title = $_POST['title'];
-    $content = $_POST['content'];
+    $team = $_POST['team'];
+    $match = $_POST['match'];
+    $matchday = $_POST['date'];
+    $position = $_POST['position'];
+    $description = $_POST['description'];
     
   // Sanitize user input to escape HTML entities and filter out dangerous characters
-    $contents = filter_input(INPUT_POST, 'content', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-    $title= filter_input(INPUT_POST, 'title', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-
+    $team= filter_input(INPUT_POST, 'team', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $match= filter_input(INPUT_POST, 'match', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $matchday= filter_input(INPUT_POST, 'date', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $position= filter_input(INPUT_POST, 'position', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    $description= filter_input(INPUT_POST, 'description', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
    // Build the parameterized SQL query and bind sanitized values to the parameters
-    $query     = "INSERT INTO post (title, content) values (:title, :content)";
+    $query     = "INSERT INTO league (teams, matches, dateOfMatch, position, description) values (:teams, :matches, :dateOfMatch, :position, :description )";
     $statement = $db->prepare($query);   
-    $statement->bindValue(':title', $title);
-    $statement->bindValue(':content', $content);
+    $statement->bindValue(':teams', $team);
+    $statement->bindValue(':matches', $match);
+    $statement->bindValue(':dateOfMatch', $matchday);
+    $statement->bindValue(':position', $position);
+    $statement->bindValue(':description', $description);
 
     // Execute the INSERT prepared statement.
     $statement->execute();
@@ -26,41 +34,50 @@
     $insert_id = $db->lastInsertId();
     
     // Back to homepage
-    header("Location: http://localhost:31337/WEB-A4/homepage.php") ;
+    header("Location: http://localhost:31337/Project/homepage.php") ;
     
       }
       else{
-        echo "your title and content have to have at least 1 character.";
+        echo "Please enter enough information for a new team.";
       }
       
     }
     elseif($_POST['command'] == 'Update')
     {
-      if((!empty($_POST['title'])) && (!empty($_POST['content']))){
+      if((!empty($_POST['team'])) && (!empty($_POST['match'])) && (!empty($_POST['date'])) && (!empty($_POST['position'])) && (!empty($_POST['description']))){
 
-        $title = $_POST['title'];
-        $content = $_POST['content'];
+        $team = $_POST['team'];
+        $match = $_POST['match'];
+        $matchday = $_POST['date'];
+        $position = $_POST['position'];
+        $description = $_POST['description'];
         $id = $_GET['id'];
         // Sanitize user input to escape HTML entities and filter out dangerous characters.
-        $title = filter_input(INPUT_POST, 'title', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $content = filter_input(INPUT_POST, 'content', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $id      = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
-        
+        $team= filter_input(INPUT_POST, 'team', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $match= filter_input(INPUT_POST, 'match', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $matchday= filter_input(INPUT_POST, 'date', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $position= filter_input(INPUT_POST, 'position', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        $description= filter_input(INPUT_POST, 'description', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+ 
         // Build the parameterized SQL query and bind the sanitized values to the parameters
-        $query     = "UPDATE post SET title = :title, content = :content WHERE id = :id";
+        $query     = "UPDATE league SET teams = :teams, matches = :matches, dateOfMatch = :dateOfMatch, position = :position, description = :description WHERE id = :id";
         $statement = $db->prepare($query);
-        $statement->bindValue(':title', $title);        
-        $statement->bindValue(':content', $content);
+        $statement->bindValue(':teams', $team);
+        $statement->bindValue(':matches', $match);
+        $statement->bindValue(':dateOfMatch', $matchday);
+        $statement->bindValue(':position', $position);
+        $statement->bindValue(':description', $description);
         $statement->bindValue(':id', $id, PDO::PARAM_INT);
         
         // Execute the INSERT.
         $statement->execute();
         // Back to homepage
-        header("Location: http://localhost:31337/WEB-A4/homepage.php") ;
+        header("Location: http://localhost:31337/Project/homepage.php") ;
 
     }
     else{
-      echo "your title and content have to have at least 1 character.";
+      echo "Please enter enough information for a new team.";
     }
   }
     else{
@@ -68,12 +85,12 @@
     // Sanitize user input to escape HTML entities and filter out dangerous characters.
     $id = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
     // Build the parameterized SQL query and bind the sanitized values to the parameters
-    $query = "DELETE FROM post WHERE id = :id";
+    $query = "DELETE FROM league WHERE id = :id";
     $statement = $db->prepare($query);
     $statement->bindValue(':id', $id, PDO::PARAM_INT);
     $statement->execute();
     // back to homepage
-    header("Location: http://localhost:31337/WEB-A4/homepage.php") ;
+    header("Location: http://localhost:31337/Project/homepage.php") ;
     }
 
 

@@ -17,12 +17,12 @@ require 'authentication.php';
         </div> <!-- END div id="header" -->
 <ul id="menu">
     <li><a href="homepage.php" >Home</a></li>
-    <li><a href="newpost.php" class='active'>New Post</a></li>
+    <li><a href="new.php" class='active'>Add a Team</a></li>
 </ul> <!-- END div id="menu" -->
-<div id="all_blogs">
-  <form action="inputnewpost.php" method="post">
+<div id="all_teams">
+  <form action="input.php" method="post">
     <fieldset>
-      <legend>Out New Team</legend>
+      <legend> Welcome a New Team Joining the League</legend>
       <p>
         <label for="team">Team</label>
         <input name="team" id="team" />
@@ -32,11 +32,11 @@ require 'authentication.php';
         <input name="match" id="match" />
       </p>
       <p>
-        <label for="date">Data of Match</label>
+        <label for="date">Date of Match</label>
         <input name="date" id="date" />
       </p>
       <p>
-        <label for="position">position</label>
+        <label for="position">Position</label>
         <input name="position" id="position" />
       </p>
       <p>
