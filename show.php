@@ -28,7 +28,7 @@
 <head>
     <meta charset="utf-8">
     <title>Our Teams</title>
-    <link rel="stylesheet" type = "text/css" href = "style.css?1" />
+    <link rel="stylesheet" type = "text/css" href = "style.css?2" />
 </head>
 <body>
 <?php foreach($league as $league1): ?>
@@ -51,11 +51,13 @@
                 Upcoming Match: <?php echo $league1['matches'] ?> </br>
                 <?php $date = $league1['dateOfMatch'] ?>
                 <?php $time = date('l F d, Y H:i a ', strtotime($date)) ?>
-                ON... <?php echo $time ?> - <a href="edit.php?id=<?php echo $league1['id']?>">edit</a> </br>
+                ON... <?php echo $time ?></br>
                 Understand More about the team: 
                 <?php echo $league1['description'] ?>
                 </small>
                 </p>
+                <button><a href="edit.php?id=<?php echo $league1['id']?>">edit</a> </button>
+    
             <div class='blog_content'>
                 <!-- use to display comment --> 
                 
