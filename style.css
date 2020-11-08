@@ -156,3 +156,114 @@ div.blog_content{
     word-break: break-all;
     
 }
+
+
+.container #uname{
+    width: 100%;
+    padding: 12px 20px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 2px solid #ccc;
+    box-sizing: border-box;
+}
+
+
+.container #password{
+    width: 100%;
+    padding: 12px 20px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 2px solid #ccc;
+    box-sizing: border-box;
+}
+
+.container #password1{
+    width: 100%;
+    padding: 12px 20px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 2px solid #ccc;
+    box-sizing: border-box;
+}
+
+.container #role{
+    width: 100%;
+    padding: 12px 20px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 2px solid #ccc;
+    box-sizing: border-box;
+}
+
+.container #name{
+    width: 100%;
+    padding: 12px 20px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 2px solid #ccc;
+    box-sizing: border-box;
+}
+.container b{
+    font-size: 19px;
+    color: rgb(192, 240, 241);
+}
+
+.container{
+    padding-top: 100px;
+    width: 500px;
+    margin: auto;
+    
+}
+#wrapper1{
+    background-image: url('img4.jpg');
+    height: 680px;
+    width: 950px;
+    margin: 10px auto;
+    text-align: left;
+    border: 1px solid grey;
+    padding: 20px;
+    
+}
+
+.container #but{
+    background-color: #b2cde6;
+    color: white;
+    padding: 14px 20px;
+    margin: 8px 0;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.container1 #but{
+    background-color: #b2cde6;
+    color: white;
+    padding: 14px 20px;
+    margin: 8px 0;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+.container1{
+    padding-top: px;
+    width: 500px;
+    margin: auto;
+    
+}
+
+.container span.error{
+    color: white;
+    font-family: Cambria, times, serif;
+}
+
+ul#menu #log{
+    position: absolute;
+    right: 300px;
+}
+
+ul#menu span#wel{
+    position: absolute;
+    right: 400px;
+    color: rgb(20, 145, 150);
+}

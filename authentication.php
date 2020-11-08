@@ -1,8 +1,8 @@
 <?php
 
-  define('ADMIN_LOGIN','project');
+  define('ADMIN_LOGIN','1');
 
-define('ADMIN_PASSWORD','project');
+define('ADMIN_PASSWORD','1');
 
 
 if (!isset($_SERVER['PHP_AUTH_USER']) || !isset($_SERVER['PHP_AUTH_PW'])

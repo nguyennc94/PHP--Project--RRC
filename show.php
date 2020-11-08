@@ -1,5 +1,5 @@
 <?php    
-
+    session_start();
     require 'connect.php';
 
     if(isset($_GET['id'])){
@@ -8,7 +8,7 @@
     $id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
         
     // Build a query using ":id" as a placeholder parameter.
-    $query = "SELECT * FROM league WHERE id = :id";
+    $query = "SELECT * FROM teams WHERE id = :id";
     //the PDO::prepare function returns a PDOStatement object
     $statement = $db->prepare($query);
 
@@ -17,7 +17,7 @@
     $statement->bindValue(':id', $id, PDO::PARAM_INT);
     // Then execute the prepared statement.
     $statement->execute();
-    $league= $statement->fetchAll();
+    $team= $statement->fetchAll();
     }
 ?>
 
@@ -31,7 +31,7 @@
     <link rel="stylesheet" type = "text/css" href = "style.css?2" />
 </head>
 <body>
-<?php foreach($league as $league1): ?>
+<?php foreach($team as $team1): ?>
     <div id="wrapper">
         <div id="header">
             <h1><a href="homepage.php">English Premier League</a></h1>
@@ -44,20 +44,23 @@
   
         <div class="teams_list">
         
-                <h2>We Are <?php echo $league1['teams'] ?></h2>
+                <h2>We Are <?php echo $team1['teamname'] ?></h2>
                 <p>
                 <small>
-                Current Position on table: <?php  echo $league1['position'] ?> </br>
-                Upcoming Match: <?php echo $league1['matches'] ?> </br>
-                <?php $date = $league1['dateOfMatch'] ?>
+                Current Position on table: <?php  echo $team1['position'] ?> </br>
+                Upcoming Match: <?php echo $team1['matches'] ?> </br>
+                <?php $date = $team1['dateOfMatch'] ?>
                 <?php $time = date('l F d, Y H:i a ', strtotime($date)) ?>
                 ON... <?php echo $time ?></br>
                 Understand More about the team: 
-                <?php echo $league1['description'] ?>
+                <?php echo $team1['description'] ?>
                 </small>
                 </p>
-                <button><a href="edit.php?id=<?php echo $league1['id']?>">edit</a> </button>
-    
+                <?php if(isset($_SESSION["role"])): ?>
+                <?php if($_SESSION["role"] == 1): ?>
+                <button><a href="edit.php?id=<?php echo $team1['id']?>">edit</a> </button>
+                <?php endif ?>
+                <?php endif ?>
             <div class='blog_content'>
                 <!-- use to display comment --> 
                 

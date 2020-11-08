@@ -3,11 +3,11 @@ require 'connect.php';
 require 'authentication.php';
 $b = $_GET['id'];
 $query = "SELECT * 
-FROM league
+FROM teams
 WHERE id = $b";
 $statement = $db->prepare($query); // Returns a PDOStatement object.
 $statement->execute(); // The query is now executed.
-$league= $statement->fetchAll();
+$team= $statement->fetchAll();
 
 ?>
 
@@ -33,29 +33,29 @@ $league= $statement->fetchAll();
   <form action="input.php" method="post">
     <fieldset>
       <legend>Edit a Team</legend>
-      <?php foreach($league as $league1): ?>
+      <?php foreach($team as $team1): ?>
         <p>
         <label for="team">Team</label>
-        <input name="team" id="team"  value="<?php echo $league1['teams']?>" />
+        <input name="team" id="team"  value="<?php echo $team1['teamname']?>" />
       </p>
       <p>
         <label for="match">Match</label>
-        <input name="match" id="match" value="<?php echo $league1['matches']?>"  />
+        <input name="match" id="match" value="<?php echo $team1['matches']?>"  />
       </p>
       <p>
         <label for="date">Date of Match</label>
-        <input name="date" id="date" value="<?php echo $league1['dateOfMatch']?>" />
+        <input name="date" id="date" value="<?php echo $team1['dateOfMatch']?>" />
       </p>
       <p>
         <label for="position">Position</label>
-        <input name="position" id="position" value="<?php echo $league1['position']?>" />
+        <input name="position" id="position" value="<?php echo $team1['position']?>" />
       </p>
       <p>
         <label for="description">Description</label>
-        <textarea name="description" id="description"><?php echo $league1['description']?> </textarea>
+        <textarea name="description" id="description"><?php echo $team1['description']?> </textarea>
       </p>
       <p>
-        <input type="hidden" name="id" value="<?php echo $league1['id'] ?>"/>
+        <input type="hidden" name="id" value="<?php echo $team1['id'] ?>"/>
         <input type="submit" name="command" value="Update" />
         <input type="submit" name="command" value="Delete" onclick="return confirm('Did the team be no longer belong to English Premier League ?')" />
       </p>
