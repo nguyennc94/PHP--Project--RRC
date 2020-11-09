@@ -1,4 +1,5 @@
 <?php 
+session_start();
 require 'connect.php';
 require 'authentication.php';
 $b = $_GET['id'];
@@ -26,7 +27,16 @@ $team= $statement->fetchAll();
         </div> <!-- END div id="header" -->
 <ul id="menu">
     <li><a href="homepage.php" >Home</a></li>
-    <li><a href="new.php" >Add a Team</a></li>
+    <?php if(isset($_SESSION["role"])): ?>
+      <?php if($_SESSION["role"] == 1): ?>
+      <li><a href="new.php" >Add a team</a></li>
+      <li><a href="userlist.php" >List of Users</a></li>
+      <?php endif ?>
+      <?php endif ?> 
+    <?php if(isset($_SESSION["username"])): ?>
+    <li id="log"> <a href="logout.php" >Sign out </a></li> 
+    <?php endif ?>
+    
 </ul> <!-- END div id="menu" -->
 <div id="all_teams">
 

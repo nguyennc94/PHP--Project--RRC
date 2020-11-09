@@ -102,9 +102,6 @@ color: rgb(20, 145, 150);
 text-decoration: none;
 }
 
-div.teams_list div.blog_content p {
-    margin-top: 0.5em;
-}
 
 ul#menu li {
     display: inline;
@@ -151,11 +148,7 @@ h1, h2 {
     
 }
 
-div.blog_content{
-    font-family: Calibri, sans-serif;
-    word-break: break-all;
-    
-}
+
 
 
 .container #uname{

@@ -18,7 +18,21 @@
     // Then execute the prepared statement.
     $statement->execute();
     $team= $statement->fetchAll();
+
+
+    $query1 = "SELECT * FROM comment WHERE teamsId = :id";
+    //the PDO::prepare function returns a PDOStatement object
+    $statement1 = $db->prepare($query1);
+
+    // Bind the :id parameter in the query to the previously
+    // sanitized $id specifying a type of INT.
+    $statement1->bindValue(':id', $id, PDO::PARAM_INT);
+    // Then execute the prepared statement.
+    $statement1->execute();
+    $comment= $statement1->fetchAll();
     }
+
+
 ?>
 
 
@@ -41,9 +55,15 @@
     <?php if(isset($_SESSION["role"])): ?>
     <?php if($_SESSION["role"] == 1): ?>
     <li><a href="new.php" >Add a Team</a></li>
+    <li><a href="userlist.php" >List of Users</a></li>
     <?php endif ?>
     <?php endif ?>
+    <?php if(isset($_SESSION["username"])): ?>
     <li id="log"> <a href="logout.php" >Sign out </a></li> 
+    <?php endif ?>
+    <?php if(!isset($_SESSION["username"])): ?>
+    <li id="log"> <a href="login.php" >Sign in </a></li>
+    <?php endif ?>
 </ul> 
     <div id="all_teams">
   
@@ -63,17 +83,34 @@
                 </p>
                 <?php if(isset($_SESSION["role"])): ?>
                 <?php if($_SESSION["role"] == 1): ?>
-                <button><a href="edit.php?id=<?php echo $team1['id']?>">edit</a> </button>
+                <button><a href="edit.php?id=<?php echo $team1['id']?>">Edit</a> </button>
                 <?php endif ?>
                 <?php endif ?>
-            <div class='blog_content'>
-                <!-- use to display comment --> 
                 
+            <div class='comment'>
+                <h3 id = "com"> Comments about the team <h3>
+                <small>
+                <?php foreach($comment as $comment1): ?>
+                Author: <?php echo $comment1['username'] ?></br>
+                Content: <?php echo $comment1['content'] ?></br>
+                <?php endforeach ?>
+                </small>
             </div>
+            <form action="input.php" method="post">  
+                <?php if(!isset($_SESSION["username"])): ?>
+                    <label for="commenter"><b>Author name</b></label>
+                    <input type="text" placeholder="Enter author name" name="commenter" id="commenter" >
+                <?php endif ?>              
+                <label for="cont">Comment</label>
+                <textarea name="cont" id="cont"></textarea></br>
+                <input id = "but" type="submit" name="command" value="Post" />
+                <input type="hidden" name="teamsid" value="<?php echo $team1['id'] ?>"/>
+            </form>
         </div>
-        <?php endforeach ?>
+        
     </div>
 
     </div> 
 </body>
+<?php endforeach ?>
 </html>

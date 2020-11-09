@@ -153,5 +153,81 @@
           
       }
     }
+    elseif($_POST['command'] == 'Post'){
+      if(isset($_SESSION["username"])){
+
+      
+
+      if(!empty($_POST['cont'])){
+
+    $name = $_SESSION['username'];
+    $content = $_POST['cont'];
+    $teamsId = $_POST['teamsid'];
+    
+  // Sanitize user input to escape HTML entities and filter out dangerous characters
+    $content= filter_input(INPUT_POST, 'cont', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    
+   // Build the parameterized SQL query and bind sanitized values to the parameters
+    $query     = "INSERT INTO comment (username, content, teamsId) values (:username, :content, :teamsId)";
+    $statement = $db->prepare($query);   
+    $statement->bindValue(':username', $name);
+    $statement->bindValue(':content', $content);
+    $statement->bindValue(':teamsId', $teamsId);
+    // Execute the INSERT prepared statement.
+    $statement->execute();
+
+    // Determine the primary key of the inserted row.
+    $insert_id = $db->lastInsertId();
+    
+    // Back to homepage
+    header("Location: http://localhost:31337/Project/show.php?id='{$teamsId}' ") ;
+      }
+      else{
+        echo '<script language="javascript">';
+        echo 'alert("Please enter comment about the team")';
+        echo '</script>';
+      }
+    }
+
+    else{
+      if((!empty($_POST['cont'])) && (!empty($_POST['commenter']))){
+
+          $author = $_POST['commenter'];
+          $content = $_POST['cont'];
+          $teamsId = $_POST['teamsid'];
+        
+          
+        // Sanitize user input to escape HTML entities and filter out dangerous characters
+          $content= filter_input(INPUT_POST, 'cont', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+          $author= filter_input(INPUT_POST, 'commenter', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+          
+        // Build the parameterized SQL query and bind sanitized values to the parameters
+          $query     = "INSERT INTO comment (username, content, teamsId) values (:username, :content, :teamsId)";
+          $statement = $db->prepare($query);   
+          $statement->bindValue(':username', $author);
+          $statement->bindValue(':content', $content);
+          $statement->bindValue(':teamsId', $teamsId);
+          // Execute the INSERT prepared statement.
+          $statement->execute();
+
+          // Determine the primary key of the inserted row.
+          $insert_id = $db->lastInsertId();
+          
+          // Back to homepage
+          header("Location: http://localhost:31337/Project/show.php?id='{$teamsId}' ") ;
+        }
+      else{
+          echo '<script language="javascript">';
+          echo 'alert("Please enter your name and comment about the team")';
+          echo '</script>';
+      }
+    }
+
+
+      
+      }
+      
+
+
 
 ?>
