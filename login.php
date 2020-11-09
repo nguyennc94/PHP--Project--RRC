@@ -30,24 +30,24 @@ if (isset($_POST["submit"])){
         // Build the parameterized SQL query and bind the sanitized values to the parameters
         $query = "SELECT* 
                   FROM users 
-                  WHERE username = :username
-                  AND password = :password";
+                  WHERE username = :username";
+                 
         $statement = $db->prepare($query);
-        $statement->bindValue(':password', $pas);
         $statement->bindValue(':username', $name);
         $statement->execute();
         $user= $statement->fetchAll();
         $count= $statement->rowCount() ;
 
-        if($count == 1 ){
-                
-                foreach($user as $user1){
-                    $_SESSION['username'] = $user1['username'] ;   
+        foreach($user as $user1){
+        if(($count == 1) && (password_verify($pas,$user1['password']))){
+
+                    $_SESSION['username'] = $user1['username'];   
                     $_SESSION['role'] = $user1['role'];
                     $_SESSION['userId'] = $user1['id'];
                     header("location: homepage.php");
-                }                          
-            } else{
+                } 
+                           
+            else{
                
                 $password_err = "The invalid password.";
                 $username_err = "The invalid username.";
@@ -55,7 +55,7 @@ if (isset($_POST["submit"])){
         }
     }
     
-
+}
 ?>
 
 <!DOCTYPE html>

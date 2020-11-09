@@ -120,6 +120,7 @@
           $role = $_POST['role'];
           $password = $_POST['password'];
           $password1 = $_POST['password1'];
+          $password_hash = password_hash($password, PASSWORD_DEFAULT);
           $id = $_GET['id'];
           // Sanitize user input to escape HTML entities and filter out dangerous characters.
           $id      = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
@@ -135,7 +136,7 @@
           $statement->bindValue(':uname', $username);
           $statement->bindValue(':name', $name);
           $statement->bindValue(':role', $role);
-          $statement->bindValue(':password', $password);
+          $statement->bindValue(':password', $password_hash);
           $statement->bindValue(':id', $id, PDO::PARAM_INT);
           
           // Execute the INSERT.

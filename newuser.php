@@ -67,6 +67,7 @@ if (isset($_POST["submit"])){
         $name = $_POST['name'];
         $role = $_POST['role'];
         $password = $_POST['password'];
+        $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
 
       // Sanitize user input to escape HTML entities and filter out dangerous characters
@@ -79,7 +80,7 @@ if (isset($_POST["submit"])){
         $statement = $db->prepare($query);   
         $statement->bindValue(':name', $name);
         $statement->bindValue(':username', $uname);
-        $statement->bindValue(':password', $password);
+        $statement->bindValue(':password', $password_hash);
         $statement->bindValue(':role', $role);
   
         // Execute the INSERT prepared statement.
