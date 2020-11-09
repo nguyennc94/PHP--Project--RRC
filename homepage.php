@@ -36,6 +36,7 @@ else{
             <?php if(isset($_SESSION["role"])): ?>
             <?php if($_SESSION["role"] == 1): ?>
             <li><a href="new.php" >Add a team</a></li>
+            <li><a href="userlist.php" >List of Users</a></li>
             <?php endif ?>
             <?php endif ?> 
             <?php if(isset($_SESSION["username"])): ?>

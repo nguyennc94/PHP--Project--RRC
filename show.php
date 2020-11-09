@@ -38,7 +38,12 @@
         </div>
 <ul id="menu">
     <li><a href="homepage.php" >Home</a></li>
+    <?php if(isset($_SESSION["role"])): ?>
+    <?php if($_SESSION["role"] == 1): ?>
     <li><a href="new.php" >Add a Team</a></li>
+    <?php endif ?>
+    <?php endif ?>
+    <li id="log"> <a href="logout.php" >Sign out </a></li> 
 </ul> 
     <div id="all_teams">
   

@@ -67,6 +67,7 @@ if (isset($_POST["submit"])){
 </head>
 <body>
     <div id="wrapper1">
+    <h1 id="head">English Premier League Users</h1>
     <form method="post">
 
     <div class="container">

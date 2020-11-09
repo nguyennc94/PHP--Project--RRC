@@ -40,7 +40,9 @@
     
       }
       else{
-        echo "Please enter enough information for a new team.";
+        echo '<script language="javascript">';
+        echo 'alert("Please enter enough information for team")';
+        echo '</script>';
       }
       
     }
@@ -79,7 +81,9 @@
 
     }
     else{
-      echo "Please enter enough information for a new team.";
+      echo '<script language="javascript">';
+      echo 'alert("Please enter enough information for team")';
+      echo '</script>';
     }
   }
   elseif($_POST['command'] == 'Delete'){
@@ -95,6 +99,58 @@
     header("Location: http://localhost:31337/Project/homepage.php") ;
     }
   
-
+    elseif($_POST['command'] == 'Delete User'){
+      $id = $_GET['id'];
+      // Sanitize user input to escape HTML entities and filter out dangerous characters.
+      $id = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
+      // Build the parameterized SQL query and bind the sanitized values to the parameters
+      $query = "DELETE FROM user WHERE id = :id";
+      $statement = $db->prepare($query);
+      $statement->bindValue(':id', $id, PDO::PARAM_INT);
+      $statement->execute();
+      // back to homepage
+      header("Location: http://localhost:31337/Project/userlist.php") ;
+      }
+      elseif($_POST['command'] == 'Update User')
+      {
+        if((!empty($_POST['uname'])) && (!empty($_POST['name'])) && (!empty($_POST['role'])) && (!empty($_POST['password'])) && (!empty($_POST['password1']))){
+  
+          $username = $_POST['uname'];
+          $name = $_POST['name'];
+          $role = $_POST['role'];
+          $password = $_POST['password'];
+          $password1 = $_POST['password1'];
+          $id = $_GET['id'];
+          // Sanitize user input to escape HTML entities and filter out dangerous characters.
+          $id      = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
+          $username= filter_input(INPUT_POST, 'uname', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+          $name= filter_input(INPUT_POST, 'name', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+          $role= filter_input(INPUT_POST, 'role', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+          $password= filter_input(INPUT_POST, 'password', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+          $password1 = filter_input(INPUT_POST, 'password1', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+   
+          // Build the parameterized SQL query and bind the sanitized values to the parameters
+          $query     = "UPDATE users SET username = :uname, name = :name, role = :role, password = :password WHERE id = :id";
+          $statement = $db->prepare($query);
+          $statement->bindValue(':uname', $username);
+          $statement->bindValue(':name', $name);
+          $statement->bindValue(':role', $role);
+          $statement->bindValue(':password', $password);
+          $statement->bindValue(':id', $id, PDO::PARAM_INT);
+          
+          // Execute the INSERT.
+          $statement->execute();
+          // Back to homepage
+          header("Location: http://localhost:31337/Project/userlist.php") ;
+  
+      }
+      else{
+        
+          echo '<script language="javascript">';
+          echo 'alert("Please enter enough information for user")';
+          echo '</script>';
+          
+      }
+    }
 
 ?>

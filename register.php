@@ -116,7 +116,7 @@ if (isset($_POST["submit"])){
         <span class="error"><?php echo $fullname_err ?></span>
 
         <label for="role"><b>Role</b></label>
-        <input type="text" placeholder="Enter Role" name="role" id="role" >
+        <input type="text" placeholder="Enter Role 1 for admin or 2 for user" name="role" id="role" >
         <span class="error"><?php echo $role_err ?></span>
 
         <label for="psw"><b>Password</b></label>

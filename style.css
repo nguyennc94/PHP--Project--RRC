@@ -267,3 +267,11 @@ ul#menu span#wel{
     right: 400px;
     color: rgb(20, 145, 150);
 }
+
+#head{
+    color: white;
+    text-align: center;
+    font-family: Cambria, times, serif;
+    font-size: 2.5em;
+    
+}
