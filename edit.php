@@ -27,6 +27,7 @@ $team= $statement->fetchAll();
         </div> <!-- END div id="header" -->
 <ul id="menu">
     <li><a href="homepage.php" >Home</a></li>
+    <li><a href="categories.php" >Tournament</a></li>
     <?php if(isset($_SESSION["role"])): ?>
       <?php if($_SESSION["role"] == 1): ?>
       <li><a href="new.php" >Add a team</a></li>

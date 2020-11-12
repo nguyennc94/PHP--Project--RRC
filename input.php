@@ -2,7 +2,9 @@
     session_start();
     require 'connect.php';
     require 'authentication.php';
-  
+    function disemvowel($string){
+      return str_replace(array('a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'), '', $string);
+      }
     if($_POST['command'] == 'Create'){
 
       if((!empty($_POST['team'])) && (!empty($_POST['match'])) && (!empty($_POST['date'])) && (!empty($_POST['position'])) && (!empty($_POST['description']))){
@@ -104,7 +106,7 @@
       // Sanitize user input to escape HTML entities and filter out dangerous characters.
       $id = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
       // Build the parameterized SQL query and bind the sanitized values to the parameters
-      $query = "DELETE FROM user WHERE id = :id";
+      $query = "DELETE FROM users WHERE id = :id";
       $statement = $db->prepare($query);
       $statement->bindValue(':id', $id, PDO::PARAM_INT);
       $statement->execute();
@@ -154,33 +156,33 @@
       }
     }
     elseif($_POST['command'] == 'Post'){
-      if(isset($_SESSION["username"])){
-
-      
-
+    if(isset($_SESSION["username"])){
       if(!empty($_POST['cont'])){
 
-    $name = $_SESSION['username'];
-    $content = $_POST['cont'];
-    $teamsId = $_POST['teamsid'];
-    
-  // Sanitize user input to escape HTML entities and filter out dangerous characters
-    $content= filter_input(INPUT_POST, 'cont', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-    
-   // Build the parameterized SQL query and bind sanitized values to the parameters
-    $query     = "INSERT INTO comment (username, content, teamsId) values (:username, :content, :teamsId)";
-    $statement = $db->prepare($query);   
-    $statement->bindValue(':username', $name);
-    $statement->bindValue(':content', $content);
-    $statement->bindValue(':teamsId', $teamsId);
-    // Execute the INSERT prepared statement.
-    $statement->execute();
+          $name = $_SESSION['username'];
+          $role =  $_SESSION['role'];
+          $content = $_POST['cont'];
+          $teamsId = $_POST['teamsid'];
 
-    // Determine the primary key of the inserted row.
-    $insert_id = $db->lastInsertId();
-    
-    // Back to homepage
-    header("Location: http://localhost:31337/Project/show.php?id='{$teamsId}' ") ;
+          
+        // Sanitize user input to escape HTML entities and filter out dangerous characters
+          $content= filter_input(INPUT_POST, 'cont', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+          
+        // Build the parameterized SQL query and bind sanitized values to the parameters
+          $query     = "INSERT INTO comment (username, content, teamsId, userrole) values (:username, :content, :teamsId, :userrole)";
+          $statement = $db->prepare($query);   
+          $statement->bindValue(':username', $name);
+          $statement->bindValue(':content', $content);
+          $statement->bindValue(':teamsId', $teamsId);
+          $statement->bindValue(':userrole', $role);
+          // Execute the INSERT prepared statement.
+          $statement->execute();
+
+          // Determine the primary key of the inserted row.
+          $insert_id = $db->lastInsertId();
+          
+          // Back to homepage
+          header("Location: http://localhost:31337/Project/show.php?id='{$teamsId}' ") ;
       }
       else{
         echo '<script language="javascript">';
@@ -214,7 +216,7 @@
           $insert_id = $db->lastInsertId();
           
           // Back to homepage
-          header("Location: http://localhost:31337/Project/show.php?id='{$teamsId}' ") ;
+          header("Location: http://localhost:31337/Project/show.php?id={$teamsId} ") ;
         }
       else{
           echo '<script language="javascript">';
@@ -222,12 +224,73 @@
           echo '</script>';
       }
     }
+  }
+
+  elseif($_POST['command'] == 'Delete Comment'){
+    $teamsId = $_POST['teamsid'];
+    $id = $_POST['id'];
+    // Sanitize user input to escape HTML entities and filter out dangerous characters.
+    $id = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
+    // Build the parameterized SQL query and bind the sanitized values to the parameters
+    $query = "DELETE FROM comment WHERE id = :id";
+    $statement = $db->prepare($query);
+    $statement->bindValue(':id', $id, PDO::PARAM_INT);
+    $statement->execute();
+    // back to homepage
+    header("Location: http://localhost:31337/Project/show.php?id={$teamsId} ") ;
+   }
 
 
-      
-      }
-      
+   
+
+  elseif($_POST['command'] == 'Disemvowel'){
+    $content = $_POST['content'];
+    $id = $_POST['id'];
+    $teamsId = $_POST['teamsid'];
+    $content1= disemvowel($content);
+    $query     = "UPDATE comment SET content = :content WHERE id = :id";
+    $statement = $db->prepare($query);
+    $statement->bindValue(':content', $content1);
+    $statement->bindValue(':id', $id, PDO::PARAM_INT);
+    
+    // Execute the INSERT.
+    $statement->execute();
+    // Back to homepage
+    header("Location: http://localhost:31337/Project/show.php?id={$teamsId} ") ;
+
+}
 
 
+if($_POST['command'] == 'Add a Tournament'){
 
+  if((!empty($_POST['league']))){
+
+$leaguename = $_POST['league'];
+
+
+// Sanitize user input to escape HTML entities and filter out dangerous characters
+$leaguename= filter_input(INPUT_POST, 'league', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+
+// Build the parameterized SQL query and bind sanitized values to the parameters
+$query     = "INSERT INTO tournament (leaguename) values (:leaguename)";
+$statement = $db->prepare($query);   
+$statement->bindValue(':leaguename', $leaguename);
+
+// Execute the INSERT prepared statement.
+$statement->execute();
+
+// Determine the primary key of the inserted row.
+$insert_id = $db->lastInsertId();
+
+// Back to homepage
+header("Location: http://localhost:31337/Project/categories.php") ;
+
+  }
+  else{
+    echo '<script language="javascript">';
+    echo 'alert("Please enter name of tournament")';
+    echo '</script>';
+  }
+  
+}
 ?>

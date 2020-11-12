@@ -20,7 +20,7 @@
     $team= $statement->fetchAll();
 
 
-    $query1 = "SELECT * FROM comment WHERE teamsId = :id";
+    $query1 = "SELECT * FROM comment WHERE teamsId = :id ORDER BY id DESC";
     //the PDO::prepare function returns a PDOStatement object
     $statement1 = $db->prepare($query1);
 
@@ -52,6 +52,7 @@
         </div>
 <ul id="menu">
     <li><a href="homepage.php" >Home</a></li>
+    <li><a href="categories.php" >Tournament</a></li>
     <?php if(isset($_SESSION["role"])): ?>
     <?php if($_SESSION["role"] == 1): ?>
     <li><a href="new.php" >Add a Team</a></li>
@@ -83,16 +84,23 @@
                 </p>
                 <?php if(isset($_SESSION["role"])): ?>
                 <?php if($_SESSION["role"] == 1): ?>
-                <button><a href="edit.php?id=<?php echo $team1['id']?>">Edit</a> </button>
+                <button class="b"><a href="edit.php?id=<?php echo $team1['id']?>">Edit</a> </button>
                 <?php endif ?>
                 <?php endif ?>
                 
             <div class='comment'>
-                <h3 id = "com"> Comments about the team <h3>
-                <small>
+                <h4> Comments about the team <h4>
+                <small class="a">
                 <?php foreach($comment as $comment1): ?>
                 Author: <?php echo $comment1['username'] ?></br>
                 Content: <?php echo $comment1['content'] ?></br>
+                    <?php if(isset($_SESSION["role"])): ?>
+                        <?php if($_SESSION["role"] == 1): ?>
+                            <?php if($comment1['userrole'] != 1): ?> 
+                                <a href="editcomment.php?id=<?php echo $comment1['id']?>">Moderate</a></br>
+                            <?php endif ?>
+                        <?php endif ?>   
+                    <?php endif ?>  
                 <?php endforeach ?>
                 </small>
             </div>

@@ -32,7 +32,8 @@ else{
             <h1><a href="homepage.php">Welcome To The Best Scoccer League In The World </a></h1>
         </div> 
         <ul id="menu">  
-            <li><a href="homepage.php" class='active'>Home</a></li>
+            <li><a href="homepage.php" >Home</a></li>
+            <li><a href="categories.php" >Tournament</a></li>
             <?php if(isset($_SESSION["role"])): ?>
             <?php if($_SESSION["role"] == 1): ?>
             <li><a href="new.php" >Add a team</a></li>
