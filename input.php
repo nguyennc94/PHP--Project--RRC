@@ -1,7 +1,7 @@
 <?php 
     session_start();
     require 'connect.php';
-    require 'authentication.php';
+    
     function disemvowel($string){
       return str_replace(array('a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'), '', $string);
       }
