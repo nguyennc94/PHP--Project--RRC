@@ -3,7 +3,7 @@
 require "connect.php";
  
 // Define variables and initialize with empty values
-$role_err = $fullname_err = $username_err = $password_err = $confirm_password_err = "";
+$captcha_err = $role_err = $fullname_err = $username_err = $password_err = $confirm_password_err = "";
  
 // Processing form data when form is submitted
 if (isset($_POST["submit"])){
@@ -59,6 +59,8 @@ if (isset($_POST["submit"])){
             $confirm_password_err = "Password did not match.";
         }
     }
+  
+
     
     // Check input errors before inserting in database
     if(empty($username_err) && empty($password_err) && empty($confirm_password_err) && empty($fullname_err) && empty($role_err)){
@@ -127,6 +129,8 @@ if (isset($_POST["submit"])){
         <label for="psw1"><b>Confirm Password</b></label>
         <input type="password" placeholder="Enter Password Again" name="password1" id="password1">
         <span class="error"><?php echo $confirm_password_err ?></span>
+
+
     </br>
          <input id = "but" type="submit" name="submit" value="Register" />
     </div>

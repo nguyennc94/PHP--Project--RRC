@@ -5,66 +5,19 @@
 
     if(isset($_GET['leaguename'])){
         $leaguename = $_GET['leaguename'];
-        if($leaguename == "UEFA Champions League"){
+
             // Sanitize $_GET['leaguename'] to ensure it's a number.
             $leaguename= filter_input(INPUT_POST, 'leaguename', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
                 
             // Build a query using ":id" as a placeholder parameter.
-            $query = "SELECT * FROM teams WHERE position <= 4 ORDER BY position";
+            $query = "SELECT * FROM tournament";
             //the PDO::prepare function returns a PDOStatement object
             $statement = $db->prepare($query);
             // Then execute the prepared statement.
             $statement->execute();
             $cham= $statement->fetchAll();
-        }
-        elseif($leaguename == "UEFA Europa League"){
-            // Sanitize $_GET['leaguename'] to ensure it's a number.
-            $leaguename= filter_input(INPUT_POST, 'leaguename', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-                
-            // Build a query using ":id" as a placeholder parameter.
-            $query = "SELECT * FROM teams WHERE position BETWEEN 5 AND 7 ORDER BY position";
-            //the PDO::prepare function returns a PDOStatement object
-            $statement = $db->prepare($query);
-            // Then execute the prepared statement.
-            $statement->execute();
-            $cham= $statement->fetchAll();
-        }
-        elseif($leaguename == "The Football Association Challenge Cup"){
-            // Sanitize $_GET['leaguename'] to ensure it's a number.
-            $leaguename= filter_input(INPUT_POST, 'leaguename', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-                
-            // Build a query using ":id" as a placeholder parameter.
-            $query = "SELECT * FROM teams ORDER BY position";
-            //the PDO::prepare function returns a PDOStatement object
-            $statement = $db->prepare($query);
-            // Then execute the prepared statement.
-            $statement->execute();
-            $cham= $statement->fetchAll();
-        }
-        elseif($leaguename == "Premier League"){
-            // Sanitize $_GET['leaguename'] to ensure it's a number.
-            $leaguename= filter_input(INPUT_POST, 'leaguename', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-                
-            // Build a query using ":id" as a placeholder parameter.
-            $query = "SELECT * FROM teams ORDER BY position";
-            //the PDO::prepare function returns a PDOStatement object
-            $statement = $db->prepare($query);
-            // Then execute the prepared statement.
-            $statement->execute();
-            $cham= $statement->fetchAll();
-            }
-        else{
-            // Sanitize $_GET['leaguename'] to ensure it's a number.
-            $leaguename= filter_input(INPUT_POST, 'leaguename', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-                
-            // Build a query using ":id" as a placeholder parameter.
-            $query = "SELECT * FROM teams";
-            //the PDO::prepare function returns a PDOStatement object
-            $statement = $db->prepare($query);
-            // Then execute the prepared statement.
-            $statement->execute();
-            $cham= $statement->fetchAll();
-            }
+       
+       
 
     }
 
@@ -107,9 +60,11 @@
         
                 <h2> <?php echo $_GET['leaguename'] ?></h2>
                 <?php foreach($cham as $cham1): ?>
-                    <h3><?php echo $cham1['teamname'] ?> </h3>
+                    <?php for ($x = 0; $x <= 10; $x++): ?>
+                        <?php echo  $cham1[$x]['teamname'] ?>
+ 
+                <?php endfor ?>
                 <?php endforeach ?>
-               
             
         
     </div>

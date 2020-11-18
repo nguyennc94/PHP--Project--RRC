@@ -1,5 +1,13 @@
 <?php 
 session_start();
+require 'connect.php';
+
+        $query = "SELECT * 
+        FROM tournament";
+        $statement = $db->prepare($query); // Returns a PDOStatement object.
+        $statement->execute(); // The query is now executed.
+        $tour= $statement->fetchAll();
+
 
 ?>
 
@@ -49,6 +57,15 @@ session_start();
         <label for="position">Position</label>
         <input name="position" id="position" />
       </p>
+      <?php foreach($tour as $tour1): ?>
+        <label for = "tour">Select competitions for the team</lable> 
+            <!--Using multiple to select multiple value-->
+            <select name = "tour[]" multiple size = 6>   
+                <option value = "<?php echo $tour1['leaguename'] ?>"><?php echo $tour1['leaguename'] ?></option> 
+            </select> 
+
+      <?php endforeach ?>
+      
       <p>
         <label for="description">Description</label>
         <textarea name="description" id="description"></textarea>
@@ -61,3 +78,6 @@ session_start();
 </div>
         
         </div>
+  
+    </body>
+    </html>

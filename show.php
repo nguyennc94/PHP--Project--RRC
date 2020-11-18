@@ -32,6 +32,118 @@
     $comment= $statement1->fetchAll();
     }
 
+    if(isset($_POST['command'])){
+       if($_POST['command'] == 'Post'){
+    
+        if(isset($_SESSION["username"])){
+    
+          if (empty($_POST['cap'])) {
+            echo '<script language="javascript">';
+            echo 'alert("The captcha is required before commenting !!!")';
+            echo '</script>';
+          }
+          else{
+            // If the captcha is valid 
+            if ($_POST['cap'] == $_SESSION['captcha']) {
+     
+              if(!empty($_POST['cont'])){
+    
+              $name = $_SESSION['username'];
+              $role =  $_SESSION['role'];
+              $content = $_POST['cont'];
+              $teamsId = $_POST['teamsid'];
+    
+              
+            // Sanitize user input to escape HTML entities and filter out dangerous characters
+              $content= filter_input(INPUT_POST, 'cont', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+              
+            // Build the parameterized SQL query and bind sanitized values to the parameters
+              $query     = "INSERT INTO comment (username, content, teamsId, userrole) values (:username, :content, :teamsId, :userrole)";
+              $statement = $db->prepare($query);   
+              $statement->bindValue(':username', $name);
+              $statement->bindValue(':content', $content);
+              $statement->bindValue(':teamsId', $teamsId);
+              $statement->bindValue(':userrole', $role);
+              // Execute the INSERT prepared statement.
+              $statement->execute();
+    
+              // Determine the primary key of the inserted row.
+              $insert_id = $db->lastInsertId();
+              
+              // Back to homepage
+              header("Location: http://localhost:31337/Project/show.php?id='{$teamsId}' ") ;
+          }
+          else{
+            echo '<script language="javascript">';
+            echo 'alert("Please enter comment about the team")';
+            echo '</script>';
+          }
+          }
+          else{
+          echo '<script language="javascript">';
+          echo 'alert("The captcha does not match !!!")';
+          echo '</script>';
+          
+        }
+      }
+        
+        }
+      
+    
+        else{
+          if((!empty($_POST['cont'])) && (!empty($_POST['commenter']))){
+            $author = $_POST['commenter'];
+            $content = $_POST['cont'];
+            $teamsId = $_POST['teamsid'];
+
+            if (empty($_POST['cap'])) {
+              echo '<script> alert("The captcha is required before commenting !!!");</script>';
+            }
+            else{
+    
+              // If the captcha is valid 
+              if ($_POST['cap'] == $_SESSION['captcha']) {
+    
+             
+            
+              
+            // Sanitize user input to escape HTML entities and filter out dangerous characters
+              $content= filter_input(INPUT_POST, 'cont', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+              $author= filter_input(INPUT_POST, 'commenter', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+              
+            // Build the parameterized SQL query and bind sanitized values to the parameters
+              $query     = "INSERT INTO comment (username, content, teamsId) values (:username, :content, :teamsId)";
+              $statement = $db->prepare($query);   
+              $statement->bindValue(':username', $author);
+              $statement->bindValue(':content', $content);
+              $statement->bindValue(':teamsId', $teamsId);
+              // Execute the INSERT prepared statement.
+              $statement->execute();
+    
+              // Determine the primary key of the inserted row.
+              $insert_id = $db->lastInsertId();
+              
+              // Back to homepage
+              header("Location: http://localhost:31337/Project/show.php?id={$teamsId} ") ;
+            }
+            else{
+              echo '<script language="javascript">';
+              echo 'alert("The captcha does not match !!!")';
+              echo '</script>';
+              
+            }
+          }
+        }
+          else{
+              echo '<script language="javascript">';
+              echo 'alert("Please enter your name and comment about the team")';
+              echo '</script>';
+          }
+        
+      }
+    }
+}
+
 
 ?>
 
@@ -42,7 +154,7 @@
 <head>
     <meta charset="utf-8">
     <title>Our Teams</title>
-    <link rel="stylesheet" type = "text/css" href = "style.css?2" />
+    <link rel="stylesheet" type = "text/css" href = "style.css?1" />
 </head>
 <body>
 <?php foreach($team as $team1): ?>
@@ -104,13 +216,24 @@
                 <?php endforeach ?>
                 </small>
             </div>
-            <form action="input.php" method="post">  
+            <form method="post">  
                 <?php if(!isset($_SESSION["username"])): ?>
                     <label for="commenter"><b>Author name</b></label>
-                    <input type="text" placeholder="Enter author name" name="commenter" id="commenter" >
+                    <input type="text" placeholder="Enter author name" name="commenter" id="commenter" value="<?php echo isset($_POST['commenter']) ? $_POST['commenter'] : '' ?>">
                 <?php endif ?>              
-                <label for="cont">Comment</label>
-                <textarea name="cont" id="cont"></textarea></br>
+                <label for="cont"><b>Comment</b></label>
+                <textarea name="cont" id="cont"><?php echo isset($_POST['cont']) ? $_POST['cont'] : '' ?></textarea>
+                </br>
+                <label for="captcha"><b>Please Enter the Captcha Text</b></label>
+
+                <img id="cap" src="captcha.php">
+                </br>
+                <lable for="cap"></lable>
+                <input type="text" name="cap"/> 
+                </br>
+               
+               
+
                 <input id = "but" type="submit" name="command" value="Post" />
                 <input type="hidden" name="teamsid" value="<?php echo $team1['id'] ?>"/>
             </form>

@@ -75,5 +75,9 @@ $team= $statement->fetchAll();
   <?php endforeach ?>
 </div>
     </div> <!-- END div id="wrapper" -->
+    <script src="ckeditor5-build-classic/ckeditor.js"></script>
+    <script>
+    ClassicEditor.create(document.getElementById('description'));
+    </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <?php 
 require 'connect.php';
-require 'authentication.php';
+
 $b = $_GET['id'];
 $query = "SELECT * 
 FROM users
