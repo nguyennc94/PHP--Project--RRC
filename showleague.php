@@ -5,19 +5,19 @@
 
     if(isset($_GET['leaguename'])){
         $leaguename = $_GET['leaguename'];
-
+        $a = trim($leaguename);
             // Sanitize $_GET['leaguename'] to ensure it's a number.
             $leaguename= filter_input(INPUT_POST, 'leaguename', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
                 
             // Build a query using ":id" as a placeholder parameter.
-            $query = "SELECT * FROM tournament";
+            $query = "SELECT * FROM teamtour WHERE leaguename = '{$a}' ";
             //the PDO::prepare function returns a PDOStatement object
             $statement = $db->prepare($query);
             // Then execute the prepared statement.
             $statement->execute();
             $cham= $statement->fetchAll();
        
-       
+  
 
     }
 
@@ -58,15 +58,13 @@
   
         <div class="teams_list">
         
-                <h2> <?php echo $_GET['leaguename'] ?></h2>
+                <h2><a href="showcat.php?leaguename=<?php echo $_GET['leaguename']?>"> <?php echo $_GET['leaguename'] ?></h2>
                 <?php foreach($cham as $cham1): ?>
-                    <?php for ($x = 0; $x <= 10; $x++): ?>
-                        <?php echo  $cham1[$x]['teamname'] ?>
- 
-                <?php endfor ?>
+                    <div class="teams_list">
+                        <h3><?php echo $cham1['teamname'] ?></h3>
+                    </div>
                 <?php endforeach ?>
-            
-        
+      
     </div>
 
     </div> 

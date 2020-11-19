@@ -6,6 +6,12 @@
       return str_replace(array('a', 'e', 'i', 'o', 'u', 'A', 'E', 'I', 'O', 'U'), '', $string);
       }
     if($_POST['command'] == 'Create'){
+      if(empty($_POST['tour'])){
+        echo '<script language="javascript">';
+        echo 'alert("Please choose one tournament for team")';
+        echo '</script>';
+      }
+      else{
 
       if((!empty($_POST['team'])) && (!empty($_POST['match'])) && (!empty($_POST['date'])) && (!empty($_POST['position'])) && (!empty($_POST['description']))){
 
@@ -15,6 +21,8 @@
     $position = $_POST['position'];
     $description = $_POST['description'];
     $userId = $_SESSION['userId'];
+    $tour = $_POST['tour'];
+    
     
   // Sanitize user input to escape HTML entities and filter out dangerous characters
     $team= filter_input(INPUT_POST, 'team', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
@@ -36,17 +44,25 @@
 
     // Determine the primary key of the inserted row.
     $insert_id = $db->lastInsertId();
-    
-    // Back to homepage
+
+    foreach($tour as $c){
+        $query1 = "INSERT INTO teamtour (leaguename, teamname) VALUES (:leaguename, :teamname)";
+        $statement1 = $db->prepare($query1);   
+        $statement1->bindValue(':teamname', $team);
+        $statement1->bindValue(':leaguename', $c);
+        $statement1->execute();
+
+            // Back to homepage
     header("Location: http://localhost:31337/Project/homepage.php") ;
-    
+   
+    }
       }
       else{
         echo '<script language="javascript">';
         echo 'alert("Please enter enough information for team")';
         echo '</script>';
       }
-      
+    } 
     }
     elseif($_POST['command'] == 'Update')
     {
@@ -195,7 +211,7 @@
 
 if($_POST['command'] == 'Add a Tournament'){
 
-  if((!empty($_POST['league'])) && (!empty($_POST['teamcategories'])) ){
+  if((!empty($_POST['league'])) ){
 
 $leaguename = $_POST['league'];
 $cat = $_POST['teamcategories'];
@@ -205,10 +221,10 @@ $cat = $_POST['teamcategories'];
 $leaguename= filter_input(INPUT_POST, 'league', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
 
 // Build the parameterized SQL query and bind sanitized values to the parameters
-$query     = "INSERT INTO tournament (leaguename,teamname) values (:leaguename,:teamname)";
+$query     = "INSERT INTO tournament (leaguename) values (:leaguename)";
 $statement = $db->prepare($query);   
 $statement->bindValue(':leaguename', $leaguename);
-$statement->bindValue(':teamname', $cat);
+
 
 // Execute the INSERT prepared statement.
 $statement->execute();
@@ -227,6 +243,47 @@ header("Location: http://localhost:31337/Project/categories.php") ;
   }
   
 }
+
+elseif($_POST['command'] == 'Update a Tournament')
+    {
+      if((!empty($_POST['league']))){
+
+        $league = $_POST['league'];
+        $league1 = $_POST['tname'];
+  
+        // Sanitize user input to escape HTML entities and filter out dangerous characters.
+      
+        $league= filter_input(INPUT_POST, 'league', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+ 
+        // Build the parameterized SQL query and bind the sanitized values to the parameters
+        $query     = "UPDATE tournament SET leaguename = :leaguename WHERE leaguename = :tname";
+        $statement = $db->prepare($query);
+        $statement->bindValue(':leaguename', $league);
+        $statement->bindValue(':tname', $league1);
+        
+        // Execute the INSERT.
+        $statement->execute();
+
+        $query1     = "UPDATE teamtour SET leaguename = :leaguename WHERE leaguename = :tname";
+        $statement1 = $db->prepare($query1);
+        $statement1->bindValue(':leaguename', $league);
+        $statement1->bindValue(':tname', $league1);
+      
+        
+        // Execute the INSERT.
+        $statement1->execute();
+
+
+        // Back to homepage
+        header("Location: http://localhost:31337/Project/categories.php") ;
+
+    }
+    else{
+      echo '<script language="javascript">';
+      echo 'alert("Please enter enough information for team")';
+      echo '</script>';
+    }
+  }
 
 
 ?>

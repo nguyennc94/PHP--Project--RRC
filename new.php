@@ -57,14 +57,16 @@ require 'connect.php';
         <label for="position">Position</label>
         <input name="position" id="position" />
       </p>
-      <?php foreach($tour as $tour1): ?>
         <label for = "tour">Select competitions for the team</lable> 
+        </br>
             <!--Using multiple to select multiple value-->
             <select name = "tour[]" multiple size = 6>   
+                <?php foreach($tour as $tour1): ?>
                 <option value = "<?php echo $tour1['leaguename'] ?>"><?php echo $tour1['leaguename'] ?></option> 
+                <?php endforeach ?>
             </select> 
 
-      <?php endforeach ?>
+      
       
       <p>
         <label for="description">Description</label>
