@@ -26,6 +26,7 @@ $users = $statement->fetchAll();
         </div> <!-- END div id="header" -->
 <ul id="menu">
     <li><a href="homepage.php" >Home</a></li>
+    <li><a href="categories.php" >Tournament</a></li>
     <li><a href="new.php" >Add a Team</a></li>
     <li><a href="userlist.php" >List of Users</a></li>
     <li id="log"> <a href="logout.php" >Sign out </a></li> 

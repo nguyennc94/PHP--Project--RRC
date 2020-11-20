@@ -101,6 +101,7 @@ div.teams_list button {
 }
 
 div#sort {
+    margin-top: 50px;
     position: absolute;
     right: 300px;
     color: rgb(20, 145, 150);
@@ -145,7 +146,7 @@ ul#menu li a:hover {
 div#all_teams {
     border: 2px solid grey;
     padding: 0 10px 10px 10px;
-    background-image: url("img3.png");
+    background-image: url("img7.jpg");
     background-repeat: no-repeat;
     background-position: bottom;
     
@@ -284,4 +285,44 @@ ul#menu span#wel{
 #cont{
     text-align: left;
     margin-left: 0;
+}
+
+div#search{
+    position: absolute;
+    right: 300px;
+    margin-top: 15px;
+}
+
+div#search input{
+    border-color:rgb(20, 145, 150) ;   
+    border-style: groove;
+    color: rgb(20, 145, 150);
+    width: 100px;
+    position: absolute;
+    right: 70px;
+    margin-top: 10px;
+    background-color: transparent;
+}
+
+div#search button{
+    border: none;
+    background-color: transparent;
+    color: rgb(20, 145, 150);
+    position: absolute;
+    right: 0px;
+    padding-top: 10px;
+}
+
+div#search #cato {
+    border: none;
+    background-color: transparent;
+    color: rgb(20, 145, 150);
+}
+
+div#pagin{
+    text-align: center;
+    font-size: 16px;
+}
+div#pagin a{
+    text-decoration: none;
 }
