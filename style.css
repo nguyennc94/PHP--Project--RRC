@@ -139,6 +139,7 @@ ul#menu li a.active {
     font-weight: bold;
 }
 
+
 ul#menu li a:hover {
     background: #eb3794;
     color: rgb(122, 39, 115);
@@ -159,7 +160,6 @@ div#all_teams label{
 
 h1, h2 {
     font-family: Cambria, times, serif;
-    
 }
 
 
