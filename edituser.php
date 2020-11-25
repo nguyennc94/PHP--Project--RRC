@@ -13,7 +13,7 @@ $users = $statement->fetchAll();
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>Edit a team</title>
@@ -46,10 +46,10 @@ $users = $statement->fetchAll();
         <label for="role"><b>Role</b></label>
         <input type="text" placeholder="Enter Role 1 for admin or 2 for user" name="role" id="role" value="<?php echo $user['role']?>">
 
-        <label for="psw"><b>Password</b></label>
+        <label for="password"><b>Password</b></label>
         <input type="password" placeholder="Enter Password" name="password" id="password" value="<?php echo $user['password']?>">
 
-        <label for="psw1"><b>Confirm Password</b></label>
+        <label for="password1"><b>Confirm Password</b></label>
         <input type="password" placeholder="Enter Password Again" name="password1" id="password1" value="<?php echo $user['password']?>">
         
         <input type="hidden" name="id" value="<?php echo $user['id'] ?>"/>

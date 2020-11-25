@@ -13,7 +13,7 @@ $comment= $statement->fetchAll();
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>Edit a team</title>
