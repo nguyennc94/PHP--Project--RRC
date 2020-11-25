@@ -29,7 +29,7 @@
     $match= filter_input(INPUT_POST, 'match', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
     $matchday= filter_input(INPUT_POST, 'date', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
     $position= filter_input(INPUT_POST, 'position', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-    $description= filter_input(INPUT_POST, 'description', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+    //$description= filter_input(INPUT_POST, 'description', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
    // Build the parameterized SQL query and bind sanitized values to the parameters
     $query     = "INSERT INTO teams (teamname, matches, dateOfMatch, position, description, userId) values (:teamname, :matches, :dateOfMatch, :position, :description, :userId )";
     $statement = $db->prepare($query);   
@@ -66,6 +66,12 @@
     }
     elseif($_POST['command'] == 'Update')
     {
+      if(empty($_POST['tour'])){
+        echo '<script language="javascript">';
+        echo 'alert("Please choose one tournament for team")';
+        echo '</script>';
+      }
+      else{
       if((!empty($_POST['team'])) && (!empty($_POST['match'])) && (!empty($_POST['date'])) && (!empty($_POST['position'])) && (!empty($_POST['description']))){
 
         $team = $_POST['team'];
@@ -74,13 +80,15 @@
         $position = $_POST['position'];
         $description = $_POST['description'];
         $id = $_GET['id'];
+        $tour = $_POST['tour'];
         // Sanitize user input to escape HTML entities and filter out dangerous characters.
+        
         $id      = filter_input(INPUT_POST, 'id', FILTER_SANITIZE_NUMBER_INT);
         $team= filter_input(INPUT_POST, 'team', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $match= filter_input(INPUT_POST, 'match', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $matchday= filter_input(INPUT_POST, 'date', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
         $position= filter_input(INPUT_POST, 'position', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
-        $description= filter_input(INPUT_POST, 'description', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+        //$description= filter_input(INPUT_POST, 'description', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
  
         // Build the parameterized SQL query and bind the sanitized values to the parameters
         $query     = "UPDATE teams SET teamname = :teamname, matches = :matches, dateOfMatch = :dateOfMatch, position = :position, description = :description WHERE id = :id";
@@ -94,15 +102,24 @@
         
         // Execute the INSERT.
         $statement->execute();
+
+        foreach($tour as $c){
+          $query1 = "INSERT INTO teamtour (leaguename, teamname) VALUES (:leaguename, :teamname)";
+          $statement1 = $db->prepare($query1);   
+          $statement1->bindValue(':teamname', $team);
+          $statement1->bindValue(':leaguename', $c);
+          $statement1->execute();
         // Back to homepage
         header("Location: http://localhost:31337/Project/homepage.php") ;
 
     }
+  }
     else{
       echo '<script language="javascript">';
       echo 'alert("Please enter enough information for team")';
       echo '</script>';
     }
+  }
   }
   elseif($_POST['command'] == 'Delete'){
     $id = $_GET['id'];
@@ -113,6 +130,11 @@
     $statement = $db->prepare($query);
     $statement->bindValue(':id', $id, PDO::PARAM_INT);
     $statement->execute();
+
+    $query1 = "DELETE FROM teamtour WHERE teamname = (SELECT teamname FROM teams WHERE id = :id)";
+    $statement1 = $db->prepare($query1);
+    $statement1->bindValue(':id', $id, PDO::PARAM_INT);
+    $statement1->execute();
     // back to homepage
     header("Location: http://localhost:31337/Project/homepage.php") ;
     }

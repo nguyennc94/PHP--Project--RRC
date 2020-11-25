@@ -6,7 +6,7 @@
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>Welcome a New Team Joining the League</title>
@@ -49,3 +49,5 @@
 </div>
         
         </div>
+    </body>
+  </html>

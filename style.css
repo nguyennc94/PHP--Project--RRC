@@ -46,6 +46,7 @@ div#header h1 a {
     color: black;
 }
 
+
 div#header h1 {
     
     margin-top: 0;
@@ -231,7 +232,7 @@ h1, h2 {
     
 }
 
-.container #but{
+.container #but1{
     background-color: #b2cde6;
     color: white;
     padding: 14px 20px;
@@ -252,7 +253,7 @@ h1, h2 {
 }
 
 .container1{
-    padding-top: px;
+    padding-top: 0px;
     width: 500px;
     margin: auto;
     
@@ -268,11 +269,7 @@ ul#menu #log{
     right: 300px;
 }
 
-ul#menu span#wel{
-    position: absolute;
-    right: 400px;
-    color: rgb(20, 145, 150);
-}
+
 
 #head{
     color: white;
@@ -325,4 +322,15 @@ div#pagin{
 }
 div#pagin a{
     text-decoration: none;
+}
+
+div#wrapper div#header span{
+    position: absolute;
+    right: 300px;
+    color: rgb(20, 145, 150);
+    margin-top: 230px;
+}
+
+div#all_teams p#label{
+    color: rgb(236, 218, 218);
 }

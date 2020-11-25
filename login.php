@@ -59,11 +59,11 @@ if (isset($_POST["submit"])){
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>PREMIER LEAGUE</title>
-    <link rel="stylesheet" type = "text/css" href = "style.css?2" />
+    <link rel="stylesheet" type = "text/css" href = "style.css?3" />
 </head>
 <body>
     <div id="wrapper1">
@@ -75,20 +75,18 @@ if (isset($_POST["submit"])){
         <input type="text" placeholder="Enter Username" name="uname" id="uname">
         <span class="error"><?php echo $username_err?></span>
 
-        <label for="psw"><b>Password</b></label>
+        <label for="password"><b>Password</b></label>
         <input type="password" placeholder="Enter Password" name="password" id="password">
         <span class="error"><?php echo $password_err?></span>
-    </br>
-        <input id = "but" type="submit" name="submit" value="Sign in" /> 
+    <br>
+        <input id = "but1" type="submit" name="submit" value="Sign in" /> 
     </div>
-
-    
-</form>
+    </form>
 <div class="container1">
 <form action="http://localhost:31337/Project/register.php" method="post">
-<button id="but">Register</a></button>
-</div>
+<button id="but">Register</button>
 </form >
+    </div>
     </div>
 </body>
 </html>

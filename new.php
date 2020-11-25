@@ -13,11 +13,11 @@ require 'connect.php';
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>Welcome a New Team Joining the League</title>
-    <link rel="stylesheet" type = "text/css" href = "style.css?1" />
+    <link rel="stylesheet" type = "text/css" href = "style.css?3" />
 </head>
 <body>
     <div id="wrapper">
@@ -57,8 +57,9 @@ require 'connect.php';
         <label for="position">Position</label>
         <input name="position" id="position" />
       </p>
-        <label for = "tour">Select competitions for the team</lable> 
-        </br>
+
+      
+        <p id="label">Select competitions for the team</p> 
             <!--Using multiple to select multiple value-->
             <select name = "tour[]" multiple size = 6>   
                 <?php foreach($tour as $tour1): ?>
@@ -80,6 +81,9 @@ require 'connect.php';
 </div>
         
         </div>
-  
+        <script src="ckeditor5-build-classic/ckeditor.js"></script>
+    <script>
+    ClassicEditor.create(document.getElementById('description'));
+    </script>
     </body>
     </html>

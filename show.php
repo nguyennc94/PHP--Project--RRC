@@ -30,6 +30,19 @@
     // Then execute the prepared statement.
     $statement1->execute();
     $comment= $statement1->fetchAll();
+
+    
+    $query2 = "SELECT * FROM teamtour WHERE teamname = ( SELECT teamname FROM teams WHERE id = :id)";
+    //the PDO::prepare function returns a PDOStatement object
+    $statement2 = $db->prepare($query2);
+
+    // Bind the :id parameter in the query to the previously
+    // sanitized $id specifying a type of INT.
+    $statement2->bindValue(':id', $id, PDO::PARAM_INT);
+    // Then execute the prepared statement.
+    $statement2->execute();
+    $tourna= $statement2->fetchAll();
+
     }
 
     if(isset($_POST['command'])){
@@ -150,7 +163,7 @@
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>Our Teams</title>
@@ -185,27 +198,37 @@
                 <h2>We Are <?php echo $team1['teamname'] ?></h2>
                 <p>
                 <small>
-                Current Position on table: <?php  echo $team1['position'] ?> </br>
-                Upcoming Match: <?php echo $team1['matches'] ?> </br>
+                Current Position on table: <?php  echo $team1['position'] ?> <br>
+                Upcoming Match: <?php echo $team1['matches'] ?> <br>
                 <?php $date = $team1['dateOfMatch'] ?>
                 <?php $time = date('l F d, Y H:i a ', strtotime($date)) ?>
-                ON... <?php echo $time ?></br>
+                ON... <?php echo $time ?><br>
                 Understand More about the team: 
-                <?php echo $team1['description'] ?>
+                <?php echo $team1['description'] ?> <br>
+                Tournament:  
+                <?php $cou = $statement2->rowCount()?>
+                <?php $num = 0?>
+                <?php foreach($tourna as $tourna1): ?>                
+                <?php echo  $tourna1['leaguename'] ?>
+                <?php $num = $num + 1 ?>
+                <?php if($num < $cou): ?>
+                <?php echo ", " ?>
+                <?php endif ?>
+                <?php endforeach ?>
                 </small>
                 </p>
                 <?php if(isset($_SESSION["role"])): ?>
                 <?php if($_SESSION["role"] == 1): ?>
-                <button class="b"><a href="edit.php?id=<?php echo $team1['id']?>">Edit</a> </button>
+                <a href="edit.php?id=<?php echo $team1['id']?>">Edit</a>
                 <?php endif ?>
                 <?php endif ?>
                 
             <div class='comment'>
-                <h4> Comments about the team <h4>
+                <h4> Comments about the team </h4>
                 <small class="a">
                 <?php foreach($comment as $comment1): ?>
-                Author: <?php echo $comment1['username'] ?></br>
-                Content: <?php echo $comment1['content'] ?></br>
+                Author: <?php echo $comment1['username'] ?><br>
+                Content: <?php echo $comment1['content'] ?><br>
                     <?php if(isset($_SESSION["role"])): ?>
                         <?php if($_SESSION["role"] == 1): ?>
                             <?php if($comment1['userrole'] != 1): ?> 
@@ -223,14 +246,15 @@
                 <?php endif ?>              
                 <label for="cont"><b>Comment</b></label>
                 <textarea name="cont" id="cont"><?php echo isset($_POST['cont']) ? $_POST['cont'] : '' ?></textarea>
-                </br>
+                <br>
+                <?php if(!isset($_SESSION["username"])): ?>
                 <label for="captcha"><b>Please Enter the Captcha Text</b></label>
-
                 <img id="cap" src="captcha.php">
-                </br>
+                <br>
                 <lable for="cap"></lable>
                 <input type="text" name="cap"/> 
-                </br>
+                <?php endif ?>
+                <br>
                
                
 

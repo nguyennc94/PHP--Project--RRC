@@ -27,7 +27,7 @@
 
 
 <!DOCTYPE html>
-<html>
+<html  lang="en">
 <head>
     <meta charset="utf-8">
     <title>Our Teams</title>
@@ -58,16 +58,17 @@
   
         <div class="teams_list">
         
-                <h2><a href="showcat.php?leaguename=<?php echo $_GET['leaguename']?>"> <?php echo $_GET['leaguename'] ?></h2>
+                <h2><a href="showcat.php?leaguename=<?php echo $_GET['leaguename']?>"> <?php echo $_GET['leaguename'] ?></a></h2>
                 <?php foreach($cham as $cham1): ?>
                     <div class="teams_list">
                         <h3><?php echo $cham1['teamname'] ?></h3>
                     </div>
                 <?php endforeach ?>
       
+        </div>
     </div>
-
-    </div> 
+    </div>
 </body>
-
 </html>
+
+

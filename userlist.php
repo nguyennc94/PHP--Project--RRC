@@ -14,7 +14,7 @@
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>Our User</title>
@@ -38,8 +38,8 @@
         <?php foreach($users as $user): ?>
             <h2><a href="edituser.php?id=<?php echo $user['id']?>"><?php echo $user['username'] ?></a></h2>
         <?php endforeach ?>
-        </br>
-        <button><a href="newuser.php?">Add a user</a> </button>  
+        <br>
+        <a href="newuser.php?"><b>Add a user</b></a>
     </div>
     </div>
     </div> 

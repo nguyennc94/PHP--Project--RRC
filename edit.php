@@ -10,15 +10,21 @@ $statement = $db->prepare($query); // Returns a PDOStatement object.
 $statement->execute(); // The query is now executed.
 $team= $statement->fetchAll();
 
+$query1 = "SELECT * 
+FROM tournament";
+$statement1 = $db->prepare($query1); // Returns a PDOStatement object.
+$statement1->execute(); // The query is now executed.
+$tour= $statement1->fetchAll();
+
 ?>
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>Edit a team</title>
-    <link rel="stylesheet" type = "text/css" href = "style.css?1" />
+    <link rel="stylesheet" type = "text/css" href = "style.css?3" />
 </head>
 <body>
     <div id="wrapper">
@@ -61,6 +67,15 @@ $team= $statement->fetchAll();
         <label for="position">Position</label>
         <input name="position" id="position" value="<?php echo $team1['position']?>" />
       </p>
+      
+        <p id="label">Select competitions for the team</p> 
+            <!--Using multiple to select multiple value-->
+            <select name = "tour[]" multiple size = 6>   
+                <?php foreach($tour as $tour1): ?>
+                <option value = "<?php echo $tour1['leaguename'] ?>"><?php echo $tour1['leaguename'] ?></option> 
+                <?php endforeach ?>
+            </select> 
+               
       <p>
         <label for="description">Description</label>
         <textarea name="description" id="description"><?php echo $team1['description']?> </textarea>

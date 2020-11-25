@@ -139,15 +139,19 @@ $team= $statement2->fetchAll();
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>PREMIER LEAGUE</title>
-    <link rel="stylesheet" type = "text/css" href = "style.css?2" />
+    <link rel="stylesheet" type = "text/css" href = "style.css?4" />
 </head>
 <body>
     <div id="wrapper">
+            
         <div id="header">
+            <?php if(isset($_SESSION["username"])): ?>
+            <span> Welcome Back, <?php echo $_SESSION["username"] ?></span>
+            <?php endif ?>
             <h1><a href="homepage.php">Welcome To The Best Scoccer League In The World </a></h1>
         </div> 
         <ul id="menu">  
@@ -160,7 +164,7 @@ $team= $statement2->fetchAll();
             <?php endif ?>
             <?php endif ?> 
             <?php if(isset($_SESSION["username"])): ?>
-            <span id="wel"> Welcome Back <?php echo $_SESSION["username"] ?></span><li id="log"> <a href="logout.php" >Sign out </a></li> 
+           <li id="log"> <a href="logout.php" >Sign out </a></li> 
             <?php endif ?>
             <?php if(!isset($_SESSION["username"])): ?>
             <li id="log"> <a href="login.php" >Sign in </a></li>
@@ -172,7 +176,7 @@ $team= $statement2->fetchAll();
         <?php if(isset($_SESSION["role"])): ?>
         <?php if($_SESSION["role"] == 1): ?>
                 <p>Filter by</p>
-                <p><a href="http://localhost:31337/Project/homepage.php?order=teamname DESC">Teams'name </a> <p>
+                <p><a href="http://localhost:31337/Project/homepage.php?order=teamname ">Teams'name </a> <p>
                 <p><a href="http://localhost:31337/Project/homepage.php?order=dateOfMatch">Date of Match </a> <p>
                 <p><a href="http://localhost:31337/Project/homepage.php?order=position">Position </a> <p>
         <?php endif ?>   
@@ -185,9 +189,9 @@ $team= $statement2->fetchAll();
                 <?php foreach($tour as $tour1): ?>
                 <option value = "<?php echo $tour1['leaguename'] ?>"><?php echo $tour1['leaguename'] ?></option> 
                 <?php endforeach ?>
-            </select> 
-                </br>
-            <input name="search" id="search"/><button id="searching"><b>Search</b></button>
+            </select> <br>
+                
+            <input name="search" id="search1"/><button id="searching"><b>Search</b></button>
             </form>
         </div>
         <?php foreach($team as $team1): ?>

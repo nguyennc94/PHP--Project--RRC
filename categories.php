@@ -14,7 +14,7 @@ require 'connect.php';
 
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>PREMIER LEAGUE</title>
@@ -35,7 +35,7 @@ require 'connect.php';
             <?php endif ?>
             <?php endif ?> 
             <?php if(isset($_SESSION["username"])): ?>
-            <span id="wel"> Welcome Back <?php echo $_SESSION["username"] ?></span><li id="log"> <a href="logout.php" >Sign out </a></li> 
+            <li id="log"> <a href="logout.php" >Sign out </a></li> 
             <?php endif ?>
             <?php if(!isset($_SESSION["username"])): ?>
             <li id="log"> <a href="login.php" >Sign in </a></li>
@@ -52,7 +52,7 @@ require 'connect.php';
         <form action="newtournament.php" method="post">
         <?php if(isset($_SESSION["role"])): ?>
         <?php if($_SESSION["role"] == 1): ?>
-            </br> 
+            <br> 
             <input type="submit" name="command" value="Add a Tournament" />
         <?php endif ?>
         <?php endif ?> 

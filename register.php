@@ -99,7 +99,7 @@ if (isset($_POST["submit"])){
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <title>PREMIER LEAGUE</title>
@@ -122,16 +122,16 @@ if (isset($_POST["submit"])){
         <input type="text" placeholder="Enter Role 1 for admin or 2 for user" name="role" id="role" >
         <span class="error"><?php echo $role_err ?></span>
 
-        <label for="psw"><b>Password</b></label>
+        <label for="password"><b>Password</b></label>
         <input type="password" placeholder="Enter Password" name="password" id="password" >
         <span class="error"><?php echo $password_err ?></span>
 
-        <label for="psw1"><b>Confirm Password</b></label>
+        <label for="password1"><b>Confirm Password</b></label>
         <input type="password" placeholder="Enter Password Again" name="password1" id="password1">
         <span class="error"><?php echo $confirm_password_err ?></span>
 
 
-    </br>
+    <br>
          <input id = "but" type="submit" name="submit" value="Register" />
     </div>
 
