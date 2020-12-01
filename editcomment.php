@@ -2,6 +2,7 @@
 session_start();
 require 'connect.php';
 $b = $_GET['id'];
+$b = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $query = "SELECT * 
 FROM comment
 WHERE id = $b";
